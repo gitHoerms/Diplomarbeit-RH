@@ -3,13 +3,16 @@
 
 // Metadaten anpassen. Namen, Projekt und Ergebnisse sind fiktiv.
 #let titel = [Planung und Dokumentation eines schulischen Netzwerklabors]
+#let subtitel = [Ein Subtitel wenn gewünscht]
 #let autoren = ("Anna Beispiel", "Max Muster", "Samira Demo")
-#let schule = [Höhere technische Lehranstalt – Schulname ergänzen]
+#let schule = [BULME - Höhere Technische Bundeslehranstalt Graz-Gösting]
 #let klasse = [5AHIT]
 #let schuljahr = [2026/27]
-#let betreuung = [Titel, Vorname Nachname]
+#let betreuung = [DI (FH) Hermann N. Reimoser]
 #let abgabe = [TT.MM.JJJJ]
 #let kapitel(titel) = heading(level: 1, numbering: none, titel)
+
+
 
 // Deckblatt zählt als Seite 1, die Zahl bleibt unsichtbar.
 #page(numbering: none)[
@@ -20,9 +23,9 @@
     #v(10mm)
     #text(size: 20pt, weight: "bold", titel)
     #v(10mm)
-    Beispieldokument – nicht zur unveränderten Abgabe bestimmt
+    #text(size: 15pt, weight: "medium", subtitel)
     #v(18mm)
-    #text(weight: "bold")[Verfasserinnen und Verfasser]
+    #text(weight: "bold")[Verfasserinnen und Verfasser]#linebreak()
     #for name in autoren [#name #linebreak()]
     #v(10mm)
     Klasse: #klasse #linebreak()
@@ -56,7 +59,7 @@ geprüft.
 [Ort], am #abgabe
 #for name in autoren [
   #block(breakable: false)[
-    #v(10mm)
+    #v(25mm)
     #line(length: 75mm)
     #linebreak()
     #name – handschriftliche Unterschrift
@@ -204,9 +207,9 @@ Netzwerklaborprojekts.
     alt: "Schwarze gebundene Diplomarbeit in schräger Ansicht auf weißem Hintergrund. Goldfarbene Aufschrift: DIPLOMARBEIT, darunter Teamwork im digitalen Zeitalter.",
   ),
   caption: [
-    Gebundene Diplomarbeit mit schwarzem Einband und goldfarbener
-    Beschriftung. Quelle: vom Benutzer bereitgestellte Bilddatei;
-    Urheberangabe und Nutzungsrechte vor Veröffentlichung ergänzen.
+    Die Bildungseinrichtung verlangt ein gebundenes Exemplar der schriftlichen Arbeit vor der Verteidigung der Arbeit mit unterschriebener eidesstattlicher Erklärung vorzulegen.
+    Für den Betreuer genügt die Arbeit in digitaler Form.
+    Allen Diplomant: innen wird empfohlen für sich selbst in diesem Zug ein Exemplar in gebundener Form zu erstellen.
   ],
 ) <abb-diplomarbeit>
 
@@ -233,6 +236,9 @@ erfüllt. Aus dem offenen Test T2 wird als nächster Schritt die Ergänzung
 der Anleitung abgeleitet. Eine belastbare Aussage zur tatsächlichen
 Eignung des Labors wäre erst nach realer Erprobung möglich.
 
+=== Zitate im Text
+#include "literatur-im-text.typ"
+
 #pagebreak()
 = Zusammenfassung
 
@@ -249,31 +255,13 @@ Der Ausblick umfasst die Erprobung mit mehreren Gruppen und die
 #pagebreak()
 #kapitel[Literatur- und Quellenverzeichnis]
 
-/Q1 – Erklärungsvorlage: „Eidesstattliche Erklärung“, aus der Reihe
-„Erstellung einer Diplomarbeit – Durchführung / Gliederung einer Diplomarbeit
-und formale Vorgaben“. Vom Benutzer bereitgestellte PDF-Datei,
-eine Seite, ohne Datumsangabe. Website im Dokument: diplomarbeiten-bbs.at.
+//Hier wird das Litteratur-File eingebunden
+#bibliography(
+  "literatur.bib",
+//  title: [Literatur- und Quellenverzeichnis],
+  style: "apa",
+)
 
-/Q2 – KI-Handreichung: Bundesministerium für Bildung, Wissenschaft und
-Forschung (2023): _Die Verwendung KI-basierter Tools beim Erstellen
-abschließender Arbeiten – Potenziale, Risiken und beurteilungsrelevante
-Aspekte._ Stand: 14.11.2023. In der vorausgehenden Bearbeitung am 10.11.2026
-über folgende Fundstelle eingesehen:
-#link("https://www.diplomarbeiten-bbs.at/sites/default/files/Handreichung-Verwendung-KI-basierter-Tools.pdf")[Handreichung auf diplomarbeiten-bbs.at].
-
-/Q3 – Ergänzender Webverweis: #link("https://www.bildung.gv.at/course/view.php?id=161")[Website auf bildung.gv.at].
-URL auf Wunsch des Benutzers aufgenommen. Der Seiteninhalt war beim
-Abrufversuch am 11.11.2026 nicht zugänglich und wurde nicht ausgewertet.
-
-/Q4 – Bildquelle: Vom Benutzer bereitgestellte Datei
-#raw("arbeit-hardcover-a4.jpg"), erhalten am 11.11.2026.
-Urheberin oder Urheber sowie ursprüngliche Fundstelle sind nicht angegeben.
-Vor Veröffentlichung sind Herkunft und Nutzungsrechte zu klären.
-
-/Q5 – KI-Unterstützung: Perplexity, KI-Assistent; Modell- beziehungsweise
-Produktversion nicht ausgewiesen. Erstellung und Überarbeitung dieses
-Typst-Musters im November 2026. Einsatzbereiche und Dokumentationshinweise
-stehen im Anhang.
 
 #pagebreak()
 #kapitel[Abbildungs-, Tabellen- und Abkürzungsverzeichnis]

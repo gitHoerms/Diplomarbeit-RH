@@ -2,7 +2,7 @@
 #let vorlage(body) = {
   set page(paper: "a4", numbering: "1", number-align: center + bottom)
   // Kein margin-Parameter: Standardseitenränder bleiben erhalten.
-  set text(font: ("Times New Roman", "Georgia", "Libertinus Serif", "New Computer Modern"),
+  set text(font: ("Gentium Book Basic"),
     size: 12pt, lang: "de", region: "AT", hyphenate: true,
     top-edge: 0.8em, bottom-edge: -0.2em)
   // 0.8em + 0.2em + 0.5em = 18pt Grundlinienabstand bei 12pt.
